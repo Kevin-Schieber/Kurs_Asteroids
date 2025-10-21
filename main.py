@@ -1,8 +1,10 @@
 import pygame
+import sys
 from constants import *
 from player import *
 from asteroid import *
 from asteroidfield import *
+
 
 def main():
     pygame.init()
@@ -28,8 +30,16 @@ def main():
             if event.type == pygame.QUIT:                    
                 return     
         dt = clock.tick(60) / 1000
-        updatable.update(dt)        
+        
+        updatable.update(dt)
+        
+        for aster in asteroids:
+            if aster.collisions(player):
+                print("Game over!") 
+                sys.exit()             
+        
         screen.fill("black")  
+        
         for obj in drawable:
             obj.draw(screen)
         pygame.display.flip()
